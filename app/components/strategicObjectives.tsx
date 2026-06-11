@@ -1,7 +1,7 @@
 type StrategicObjectiveProps = {
-  image: string;
-  title: string;
-  alt: string;
+  image?: string | null;
+  title?: string | null;
+  alt?: string;
 };
 
 export default function StrategicObjective({
@@ -11,7 +11,7 @@ export default function StrategicObjective({
 }: StrategicObjectiveProps) {
   return (
     <article className="objective-card">
-      <img src={image} alt={alt} />
+      {image ? <img src={image} alt={alt ?? title ?? "Strategic objective"} /> : null}
       <p>{title}</p>
     </article>
   );

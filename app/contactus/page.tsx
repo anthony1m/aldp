@@ -1,5 +1,6 @@
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
+
 import "./contactus.css";
 export default function ContactUsPage() {
   return (
@@ -57,6 +58,7 @@ export default function ContactUsPage() {
     />
   </div>
 </section>
+
 
 
      </main>

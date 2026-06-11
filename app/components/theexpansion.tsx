@@ -1,51 +1,35 @@
-export default function TheExpansion() {
+import type { ApiSection } from "@/lib/api";
+import { mediaUrl } from "@/lib/media";
+
+type TheExpansionProps = {
+  items?: ApiSection[];
+};
+
+export default function TheExpansion({ items }: TheExpansionProps) {
+  const expansionItems = items ?? [];
+
   return (
     <div className="theexpansion-list">
-      <div>
-        <img
-          src="/uploads/theexpansion1.png"
-          className="theexpansion-img"
-          alt="The Expansion Image"
-        />
-        <h2 className="theexpansion-h">AFRICA</h2>
-        <p className="theexpansion-description">Senegal, Mali, Cote D&apos;Ivoire</p>
-      </div>
+      {expansionItems.map((item, index) => {
+        const title = item.title ?? "Expansion";
+        const image = mediaUrl(item.imageURL);
 
-      <div>
-        <img
-          src="/uploads/theexpansion2.jpg"
-          className="theexpansion-img"
-          alt="The Expansion Image"
-        />
-        <h2 className="theexpansion-h">AFRICA</h2>
-        <p className="theexpansion-description">
-          Luxembourg, France, Poland, United Kingdom
-        </p>
-      </div>
-
-      <div>
-        <img
-          src="/uploads/theexpansion3.jpg"
-          className="theexpansion-img"
-          alt="The Expansion Image"
-        />
-        <h2 className="theexpansion-h">AFRICA</h2>
-        <p className="theexpansion-description">
-          Turkey, United Arab Emirates.
-        </p>
-      </div>
-
-      <div>
-        <img
-          src="/uploads/theexpansion4.png"
-          className="theexpansion-img"
-          alt="The Expansion Image"
-        />
-        <h2 className="theexpansion-h">AFRICA</h2>
-        <p className="theexpansion-description">
-          A strategic hub for the Asia Pacific region
-        </p>
-      </div>
+        return (
+          <div key={item.id ?? `${title}-${index}`}>
+            {image ? (
+              <img
+                src={image}
+                className="theexpansion-img"
+                alt={title}
+              />
+            ) : null}
+            <h2 className="theexpansion-h">{title}</h2>
+            {item.description ? (
+              <p className="theexpansion-description">{item.description}</p>
+            ) : null}
+          </div>
+        );
+      })}
     </div>
   );
 }
